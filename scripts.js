@@ -179,7 +179,7 @@ const ICON_PRESETS = [
    --------------------------------------------------------------------- */
 window.siteData = {
     projectUrls: {},
-    tickerItemsArray: JSON.parse(JSON.stringify(DEFAULT_TICKER)),
+    tickerItemsArray: JSON.parse(JSON.stringify(window.FIKRA_DEFAULTS?.ticker || DEFAULT_TICKER)),
     customCards: [],
     customFeatures: [],
     customServices: [],
@@ -464,15 +464,30 @@ function buildMockupHTML(proj) {
 /* ---------------------------------------------------------------------
    Public Section Renderers
    --------------------------------------------------------------------- */
-window.renderTicker = function () {
-    const container = document.getElementById("tickerContainer");
-    if (!container) return;
-    const lang = window.currentLang || "ar";
-    const items = (window.siteData.tickerItemsArray || DEFAULT_TICKER).filter((t) => t.visible !== false);
-    if (!items.length) return;
-    const chunk = items.map((t) => `<div class="ticker-item">${esc(lang === "ar" ? t.ar : (t.en || t.ar))}</div>`).join("");
-    container.innerHTML = chunk + chunk + chunk + chunk;
-};
+/* Interactive ticker renderer is defined in script.js (preserves #tickerGroupA/#tickerGroupB and openTickerStory) */
+if (typeof window.renderTicker !== "function") {
+    window.renderTicker = function () {
+        const groupA = document.getElementById("tickerGroupA");
+        const groupB = document.getElementById("tickerGroupB");
+        if (!groupA || !groupB) return;
+        const lang = window.currentLang || "ar";
+        const items = (window.siteData.tickerItemsArray || window.FIKRA_DEFAULTS?.ticker || DEFAULT_TICKER).filter((t) => t.visible !== false);
+        if (!items.length) return;
+        const repeated = items.length < 6 ? [...items, ...items] : items;
+        const buildHTML = () => repeated.map((t, i) => {
+            const origIdx = i % items.length;
+            const label = esc(lang === "ar" ? t.ar : (t.en || t.ar));
+            const icon = esc(t.icon || "fa-solid fa-wand-magic-sparkles");
+            return `<button type="button" class="ticker-item" onclick="openTickerStory(${origIdx})">
+                <i class="${icon} tk-icon"></i>
+                <span>${label}</span>
+                <i class="fa-solid fa-arrow-up-left tk-go"></i>
+            </button>`;
+        }).join("");
+        groupA.innerHTML = buildHTML();
+        groupB.innerHTML = buildHTML();
+    };
+}
 
 window.renderPortfolioSection = function () {
     const grid = document.getElementById("portfolioGrid");
@@ -2138,7 +2153,7 @@ window.resetAllDefaults = async function () {
         ...window.siteData,
         origProjects: {}, origFeatures: {}, origServices: {}, origPackages: {},
         siteTexts: {}, customCards: [], customFeatures: [], customServices: [], customPackages: [],
-        tickerItemsArray: JSON.parse(JSON.stringify(DEFAULT_TICKER)),
+        tickerItemsArray: JSON.parse(JSON.stringify(window.FIKRA_DEFAULTS?.ticker || DEFAULT_TICKER)),
         testimonials: JSON.parse(JSON.stringify(DEFAULT_TESTIMONIALS)),
         faqs: JSON.parse(JSON.stringify(DEFAULT_FAQS)),
         teamMembers: JSON.parse(JSON.stringify(DEFAULT_TEAM)),
