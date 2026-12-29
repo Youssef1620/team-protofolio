@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="FIKRA Studio Logo">
+  <defs>
+    <!-- Deep obsidian squircle backdrop -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140a2c"/>
+      <stop offset="52%" stop-color="#090514"/>
+      <stop offset="100%" stop-color="#05030b"/>
+    </linearGradient>
+
+    <!-- Ambient studio glow behind the mark -->
+    <radialGradient id="ambientGlow" cx="54%" cy="40%" r="56%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="48%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06040d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sleek gradient border -->
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.5"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.48"/>
+    </linearGradient>
+
+    <!-- Angled folded stem (deep indigo to electric violet) -->
+    <linearGradient id="stemGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="48%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#241152"/>
+    </linearGradient>
+
+    <!-- Middle glass wing (violet to precision cyan) -->
+    <linearGradient id="midWingGrad" x1="0" y1="0.1" x2="1" y2="0.9">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="46%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+
+    <!-- Top sweeping hero blade (luminous iris to vivid violet) -->
+    <linearGradient id="topWingGrad" x1="0" y1="0" x2="1" y2="0.75">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="30%" stop-color="#c4b5fd"/>
+      <stop offset="70%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+
+    <!-- Specular edge highlight -->
+    <linearGradient id="topSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#ddd6fe" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Spark diamond gradient -->
+    <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+
+    <!-- Unclipped userSpaceOnUse filters -->
+    <filter id="layerShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#04010a" flood-opacity="0.7"/>
+    </filter>
+    <filter id="sparkGlow" filterUnits="userSpaceOnUse" x="120" y="30" width="136" height="140">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="midClip">
+      <path d="M62 126 Q62 114 74 114 L169 114 Q177 114 171 121 L147 147 Q142 153 134 153 L62 153 Z"/>
+    </clipPath>
+    <clipPath id="topClip">
+      <path d="M62 96 L94 61 Q101 53 112 53 L194 53 Q202 53 196 60 L170 89 Q164 96 154 96 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded Squircle Icon Base -->
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#bgGrad)"/>
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="url(#ambientGlow)"/>
+  <rect x="5" y="5" width="246" height="246" rx="57" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+
+  <!-- Subtle architectural orbit arc -->
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#c4b5fd" stroke-opacity="0.06" stroke-width="1.4" stroke-dasharray="5 11"/>
+
+  <!-- LAYER 1: Angled Architectural Stem -->
+  <path d="M62 132 L106 132 L106 202 Q106 211 98 205 L67 183 Q62 179 62 172 Z"
+        fill="url(#stemGrad)"/>
+  <!-- Diagonal fold crease shadow under middle wing -->
+  <polygon points="62,153 106,153 106,170 62,158" fill="#080312" opacity="0.48"/>
+
+  <!-- LAYER 2: Middle Floating Glass Wing (Violet → Cyan) -->
+  <g filter="url(#layerShadow)">
+    <path d="M62 126 Q62 114 74 114 L169 114 Q177 114 171 121 L147 147 Q142 153 134 153 L62 153 Z"
+          fill="url(#midWingGrad)"/>
+    <!-- Crisp internal bevel highlight clipped cleanly inside wing -->
+    <g clip-path="url(#midClip)">
+      <path d="M74 116 L167 116" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.2"/>
+      <path d="M138 152 L173 116" stroke="#ecfeff" stroke-opacity="0.82" stroke-width="3"/>
+      <path d="M62 142 L106 154 L106 114 L62 114 Z" fill="#1e0a3c" opacity="0.16"/>
+    </g>
+  </g>
+
+  <!-- LAYER 3: Top Hero Sweeping Blade (Iris → Electric Violet) -->
+  <g filter="url(#layerShadow)">
+    <path d="M62 96 L94 61 Q101 53 112 53 L194 53 Q202 53 196 60 L170 89 Q164 96 154 96 Z"
+          fill="url(#topWingGrad)"/>
+    <!-- Specular glass rim clipped cleanly inside top blade -->
+    <g clip-path="url(#topClip)">
+      <path d="M101 55.5 L194 55.5" stroke="url(#topSheen)" stroke-width="3"/>
+      <path d="M64 95 L98 57" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>
+      <path d="M158 95 L198 55" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <!-- THE "FIKRA" SPARK: 4-point luminous idea star -->
+  <g filter="url(#sparkGlow)">
+    <path d="M192 92 C193.5 107 197.5 111 212 112.5 C197.5 114 193.5 118 192 133 C190.5 118 186.5 114 172 112.5 C186.5 111 190.5 107 192 92 Z"
+          fill="url(#sparkGrad)"/>
+    <circle cx="209" cy="85" r="3.4" fill="#a5f3fc"/>
+  </g>
+</svg>

@@ -3,713 +3,1045 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="fikra.png">
+    <meta name="description" content="FIKRA Creative Digital Studio — Web Design & Front-End Development. We craft scroll-stopping, mobile-first interfaces.">
+    <link rel="icon" type="image/svg+xml" href="fikra-logo.svg">
+    <link rel="alternate icon" type="image/png" href="fikra.png">
     <title data-i18n="page-title">FIKRA - Creative Digital Studio</title>
-    <link rel="icon" href="329553d1-f54e-49e5-a449-7454feba8ce6_2.jpg" type="image/jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-theme="violet">
 
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-logo-wrap">
+            <div class="preloader-ring"></div>
+            <img src="fikra-logo.svg" alt="FIKRA">
+        </div>
+        <div class="preloader-brand">FIKRA STUDIO</div>
+    </div>
+
+    <!-- Ambient Depth Background & Cursor Glow -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+        <div class="bg-grid-overlay"></div>
+    </div>
+    <div id="cursor-glow" aria-hidden="true"></div>
     <div id="progress-bar"></div>
 
-    <header>
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <a href="#" class="logo-text">FIKRA</a>
-            <span id="adminLogoBadge" class="admin-badge" style="display: none;"><i class="fa-solid fa-shield-halved"></i> ADMIN</span>
-        </div>
-        
-        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
-            <i class="fa-solid fa-bars"></i>
+    <!-- Optional Admin-Controlled Announcement Bar -->
+    <div id="announcementBar" class="announcement-bar" style="display: none;">
+        <span id="announcementText"></span>
+        <a id="announcementLink" href="#contact" style="display: none;">اعرف أكثر</a>
+        <button class="announcement-close" onclick="document.getElementById('announcementBar').style.display='none'" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
         </button>
+    </div>
 
-        <div class="nav-wrapper" id="navWrapper">
-            <nav>
-                <a href="#portfolio" onclick="closeMobileMenu()" data-i18n="nav-portfolio">النماذج</a>
-                <a href="#features" onclick="closeMobileMenu()" data-i18n="nav-features">ليه إحنا؟</a>
-                <a href="#services" onclick="closeMobileMenu()" data-i18n="nav-services">الخدمات</a>
-                <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav-pricing">الباقات</a>
-            </nav>
-            <div class="header-actions">
-                <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">EN</button>
-                <a href="#contact" class="btn-primary" onclick="closeMobileMenu()" data-i18n="nav-contact">تواصل مع فكرة</a>
-                <button id="adminQuickBtn" class="btn-outline" style="display: none; padding: 8px 15px; border-radius: 20px; border: 1px solid var(--neon-lavender); color: var(--neon-lavender);" onclick="openAdminModal()">
-                    <i class="fa-solid fa-sliders"></i> لوحة التحكم
-                </button>
+    <!-- Optional Maintenance Notice (when toggled by Admin) -->
+    <div id="maintenanceBanner" class="maintenance-banner">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        <span id="maintenanceText">الموقع قيد التحديث حالياً — يمكنك تصفح الأعمال والتواصل معنا بشكل طبيعي.</span>
+    </div>
+
+    <!-- Header -->
+    <header id="siteHeader">
+        <div class="header-inner">
+            <div class="brand-group">
+                <a href="#" class="logo-link">
+                    <img src="fikra-logo.svg" alt="FIKRA Logo" class="logo-img">
+                    <span class="logo-text">FIKRA<span>.</span></span>
+                </a>
+                <span id="adminLogoBadge" class="admin-badge" style="display: none;" onclick="openAdminModal()" title="Open Studio CMS">
+                    <i class="fa-solid fa-shield-halved"></i> ADMIN
+                </span>
+            </div>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-wrapper" id="navWrapper">
+                <nav id="mainNav">
+                    <a href="#portfolio" onclick="closeMobileMenu()" data-i18n="nav-portfolio">النماذج</a>
+                    <a href="#features" onclick="closeMobileMenu()" data-i18n="nav-features">ليه إحنا؟</a>
+                    <a href="#services" onclick="closeMobileMenu()" data-i18n="nav-services">الخدمات</a>
+                    <a href="#process" onclick="closeMobileMenu()" data-i18n="nav-process">طريقة الشغل</a>
+                    <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav-pricing">الباقات</a>
+                </nav>
+                <div class="header-actions">
+                    <button id="lang-toggle" class="lang-btn" onclick="toggleLanguage()">
+                        <i class="fa-solid fa-globe"></i> <span>EN</span>
+                    </button>
+                    <button id="quickEditToggleBtn" class="btn-outline btn-sm" style="display: none; border-color: var(--accent-pop); color: var(--accent-pop);" onclick="if(window.toggleQuickEditMode) window.toggleQuickEditMode()">
+                        <i class="fa-solid fa-pen-to-square"></i> <span>تعديل سريع</span>
+                    </button>
+                    <button id="adminQuickBtn" class="btn-outline btn-sm" style="display: none; border-color: var(--neon-lavender); color: var(--neon-lavender);" onclick="openAdminModal()">
+                        <i class="fa-solid fa-sliders"></i> <span>لوحة التحكم</span>
+                    </button>
+                    <a href="#contact" class="btn-primary btn-sm" onclick="closeMobileMenu()" data-i18n="nav-contact">تواصل مع فكرة</a>
+                </div>
             </div>
         </div>
     </header>
 
-    <section class="hero">
-        <div id="adminWelcomeMsg" style="display: none; margin-bottom: 20px; font-size: 1.2rem; font-weight: bold; color: var(--neon-lavender); background: rgba(192, 132, 252, 0.1); padding: 10px; border-radius: 10px; border: 1px solid var(--neon-lavender);">
-            <span data-i18n="admin-welcome">مرحباً بك يا مديري</span> <span id="adminFirstName"></span>
-        </div>
-        
-        <span class="hero-subtitle" data-i18n="hero-sub">FIKRA · WEB DESIGN · FRONT END</span>
-        <h1 id="mainHeroTitle" data-i18n="hero-title">فكرتك تستاهل<br>واجهة <span>توقف التقليب في بحث جوجل</span>.</h1>
-        <p id="mainHeroP2" data-i18n="hero-p2" style="font-size: 1.3rem; color: var(--neon-lavender); margin-bottom: 15px; font-weight: 700;">FIKRA هي الوسيط اللي يقربك لتفكير الزبون.</p>
-        <p id="mainHeroP1" data-i18n="hero-p">ويب ديزاين، وفرونت إند. بنرسم واجهة الموقع ونبنيها: صفحة واضحة، سريعة على الموبايل، والزبون يفهم من أول نظرة.</p>
-        <div style="display: flex; justify-content: center; gap: 20px;">
-            <a href="#contact" class="btn-primary" data-i18n="hero-btn1">ابدأ بفكرتك</a>
-            <a href="#portfolio" class="btn-primary" style="background: transparent; border: 1px solid var(--neon-lavender); color: var(--neon-lavender);" data-i18n="hero-btn2">شوف أسلوب الشغل</a>
-        </div>
-    </section>
-
-    <div class="ticker-wrap">
-        <div class="ticker" id="tickerContainer"></div>
-    </div>
-
-    <section id="portfolio">
-        <div class="section-header">
-            <span class="hero-subtitle" style="margin-bottom: 10px;" data-i18n="port-sub">SELECTED DIRECTIONS</span>
-            <h2 data-i18n="port-title">أسلوب الشغل، مش شعارات مستعارة.</h2>
-            <p data-i18n="port-p">نماذج مواقع وواجهات. مش تطبيقات، ومش شعارات عملاء مستعارة. لما نشتغل على فكرتك، الاسم يبقى بتاعك.</p>
-        </div>
-        
-        <div class="portfolio-grid" id="portfolioGrid">
-            <div class="portfolio-card orig-project" id="orig-project1" onclick="openModal('modal-1-title', 'modal-1-desc', 'https://fikra2website.github.io/menu-fikra/', 'project1')">
-                <div class="portfolio-img"><i class="fa-solid fa-burger" id="icon-orig-project1"></i></div>
-                <div class="portfolio-info">
-                    <h3 data-i18n="port-c1-h">مطاعم وطلبات</h3>
-                    <p data-i18n="port-c1-p">واجهة وتجربة مستخدم (UI/UX) بتجيب من الآخر.</p>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="top">
+            <div class="hero-content reveal visible">
+                <div id="adminWelcomeMsg" class="admin-welcome-pill">
+                    <i class="fa-solid fa-crown"></i>
+                    <span data-i18n="admin-welcome">مرحباً بك يا مديري</span>
+                    <span id="adminFirstName"></span>
                 </div>
-            </div>
-            
-            <div class="portfolio-card orig-project" id="orig-project2" onclick="openModal('modal-2-title', 'modal-2-desc', 'https://example.com/project2', 'project2')">
-                <div class="portfolio-img"><i class="fa-solid fa-laptop-code" id="icon-orig-project2"></i></div>
-                <div class="portfolio-info">
-                    <h3 data-i18n="port-c2-h">منصة تعليمية</h3>
-                    <p data-i18n="port-c2-p">تصميم نظيف بيساعد على التركيز.</p>
+
+                <div class="availability-pill" id="availabilityPill">
+                    <span class="status-dot"></span>
+                    <span id="availabilityText" data-i18n="hero-avail">متاح لمشروعين هذا الشهر · الرد خلال 24 ساعة</span>
                 </div>
-            </div>
 
-            <div class="portfolio-card orig-project" id="orig-project3" onclick="openModal('modal-3-title', 'modal-3-desc', 'https://example.com/project3', 'project3')">
-                <div class="portfolio-img"><i class="fa-solid fa-cart-shopping" id="icon-orig-project3"></i></div>
-                <div class="portfolio-info">
-                    <h3 data-i18n="port-c3-h">E-Commerce</h3>
-                    <p data-i18n="port-c3-p">رحلة شراء سريعة ومفيهاش تعقيد.</p>
+                <span class="hero-subtitle" data-i18n="hero-sub">FIKRA · WEB DESIGN · FRONT END</span>
+                <h1 id="mainHeroTitle" data-i18n="hero-title">فكرتك تستاهل<br>واجهة <span>توقف التمرير</span>.</h1>
+                <p id="mainHeroP2" class="hero-tagline" data-i18n="hero-p2">FIKRA هي الوسيط اللي يقربك لتفكير الزبون.</p>
+                <p id="mainHeroP1" class="hero-desc" data-i18n="hero-p">ويب ديزاين، وفرونت إند. بنرسم واجهة الموقع ونبنيها: صفحة واضحة، سريعة على الموبايل، والزبون يفهم من أول نظرة.</p>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary btn-lg" data-i18n="hero-btn1">
+                        <span>ابدأ بفكرتك</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <a href="#portfolio" class="btn-secondary btn-lg" data-i18n="hero-btn2">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>شوف أسلوب الشغل</span>
+                    </a>
                 </div>
-            </div>
 
-            <div class="portfolio-card orig-project" id="orig-project4" onclick="openModal('modal-4-title', 'modal-4-desc', 'https://example.com/project4', 'project4')">
-                <div class="portfolio-img"><i class="fa-solid fa-building" id="icon-orig-project4"></i></div>
-                <div class="portfolio-info">
-                    <h3 data-i18n="port-c4-h">موقع شركة رسمي</h3>
-                    <p data-i18n="port-c4-p">هوية بصرية كاملة على الويب.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-card orig-project" id="orig-project5" onclick="openModal('modal-5-title', 'modal-5-desc', 'https://personal-university-dashboad.vercel.app/', 'project5')">
-                <div class="portfolio-img"><i class="fa-solid fa-chart-pie" id="icon-orig-project5"></i></div>
-                <div class="portfolio-info">
-                    <h3 data-i18n="port-c5-h">لوحة تحكم (Dashboard)</h3>
-                    <p data-i18n="port-c5-p">صفحة تحكم ستاتيكية لعرض البيانات بوضوح.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="features">
-        <div class="section-header">
-            <h2 data-i18n="feat-title">ليه تختار فكرة وتكبر دماغك؟</h2>
-            <p data-i18n="feat-p">إحنا مش بنعمل أي شغل وخلاص، إحنا بنعمل مواقع تعيش معاك وتكبر البزنس بتاعك.</p>
-        </div>
-        <div class="features-grid" id="featuresGrid">
-            <!-- الأساسيين (تم استرجاعهم) -->
-            <div class="feature-card orig-feature" id="orig-feat-1">
-                <i class="fa-solid fa-rocket feature-icon" id="icon-orig-feat-1"></i>
-                <h3 data-i18n="feat-c1-h">سرعة في الإنجاز</h3>
-                <p data-i18n="feat-c1-p">وقتك بفلوس، وإحنا بنقدر ده جداً. شغلنا بيخلص في ميعاده ومفيش حاجة اسمها بكرة.</p>
-            </div>
-            <div class="feature-card orig-feature" id="orig-feat-2">
-                <i class="fa-solid fa-gem feature-icon" id="icon-orig-feat-2"></i>
-                <h3 data-i18n="feat-c2-h">جودة بتنطق</h3>
-                <p data-i18n="feat-c2-p">مش بنسلمك مشروع إلا لو إحنا راضيين عنه 100%، الكود نظيف والتصميم مفيش زيه.</p>
-            </div>
-            <div class="feature-card orig-feature" id="orig-feat-3">
-                <i class="fa-solid fa-handshake feature-icon" id="icon-orig-feat-3"></i>
-                <h3 data-i18n="feat-c3-h">إحنا شركائك</h3>
-                <p data-i18n="feat-c3-p">نجاح موقعك هو نجاحنا، بنفكر معاك وبنديك الخلاصة من خبرتنا في السوق.</p>
-            </div>
-            <div class="feature-card orig-feature" id="orig-feat-4">
-                <i class="fa-solid fa-headset feature-icon" id="icon-orig-feat-4"></i>
-                <h3 data-i18n="feat-c4-h">التواصل معاك مستمر</h3>
-                <p data-i18n="feat-c4-p">معاك على مدار الساعة.. لو قلقان من حاجة إحنا بنحلهالك في ساعتها قبل ما تستلم المشروع بتاعك منعا للتأجيلات وتاخير الفكره.</p>
-            </div>
-            <!-- المضافين هيترسموا هنا عبر الـ JS -->
-        </div>
-    </section>
-
-    <section id="services">
-        <div class="section-header">
-            <span class="hero-subtitle" data-i18n="srv-sub">WHAT WE MAKE</span>
-            <h2 data-i18n="srv-title">من الرسمة لحد ما الموقع يفتح.</h2>
-        </div>
-        <div class="services-grid" id="servicesGrid">
-            <!-- الأساسيين (تم استرجاعهم) -->
-            <div class="service-card orig-service" id="orig-srv-1">
-                <div class="num" id="num-orig-srv-1">01</div>
-                <h3 data-i18n="srv-c1-h">تصميم واجهات المواقع</h3>
-                <p data-i18n="srv-c1-p">كل شاشة ليها سبب. الشكل يتظبط على الموبايل قبل ما يتظبط على الشاشة الكبيرة.</p>
-            </div>
-            <div class="service-card orig-service" id="orig-srv-2">
-                <div class="num" id="num-orig-srv-2">02</div>
-                <h3 data-i18n="srv-c2-h">فرونت إند</h3>
-                <p data-i18n="srv-c2-p">نبني الواجهة نفسها: صفحات سريعة، واضحة، ومن غير تعقيد.</p>
-            </div>
-            <div class="service-card orig-service" id="orig-srv-3">
-                <div class="num" id="num-orig-srv-3">03</div>
-                <h3 data-i18n="srv-c3-h">صفحات بتخلّص القرار</h3>
-                <p data-i18n="srv-c3-p">صفحة هبوط أو موقع كامل يخلّي الزبون يفهم ويعمل الخطوة الجاية.</p>
-            </div>
-            <div class="service-card orig-service" id="orig-srv-4">
-                <div class="num" id="num-orig-srv-4">04</div>
-                <h3 data-i18n="srv-c4-h">اتجاه بصري للموقع</h3>
-                <p data-i18n="srv-c4-p">ألوان وخط يمشوا مع الصفحات. لو الهوية لسه مش متظبطة، نشتغل على اللي يظهر في الموقع.</p>
-            </div>
-            <!-- المضافين هيترسموا هنا عبر الـ JS -->
-        </div>
-    </section>
-
-    <section id="pricing">
-        <div class="section-header">
-            <span class="hero-subtitle" data-i18n="price-sub">ENGAGEMENTS</span>
-            <h2 data-i18n="price-title">اختار حجم البداية.</h2>
-            <p data-i18n="price-p1">الشغل الحالي فريلانس على المواقع. الباقات سميناها كمرجع للحجم، مش هنشتغل بيها كسيستم دلوقتي. السعر بعد ما نسمع الفكرة.</p>
-            <p data-i18n="price-p2">الاسعار بتتحدد في البرايفيت حسب شغلك انت , مفيش سعر ثابت انت اللي بتحدد اللي يعجبك من البدايه</p>
-        </div>
-        <div class="pricing-grid" id="pricingGrid">
-            <div class="pricing-card orig-pkg" id="orig-pkg1">
-                <h3 data-i18n="price-c1-h">شرارة</h3>
-                <p data-i18n="price-c1-p">لفكرة لسه بتختبر السوق</p>
-                <div id="price-tag-1" class="price-display-tag"></div>
-                <ul>
-                    <li data-i18n="price-c1-l1">اتجاه بصري</li>
-                    <li data-i18n="price-c1-l2">صفحة هبوط</li>
-                    <li data-i18n="price-c1-l3">نموذج تواصل</li>
-                    <li data-i18n="price-c1-l4">حوالي أسبوعين</li>
-                </ul>
-                <button class="btn-block btn-outline" onclick="openPricingModal('price-c1-h', 'price-desc-1')" data-i18n="btn-details">تفاصيل (About)</button>
-            </div>
-            
-            <div class="pricing-card highlight orig-pkg" id="orig-pkg2">
-                <div class="badge" data-i18n="price-badge">الأكثر طلباً</div>
-                <h3 data-i18n="price-c2-h">منتج</h3>
-                <p data-i18n="price-c2-p">للناس الجاهزة تطلق</p>
-                <div id="price-tag-2" class="price-display-tag"></div>
-                <ul>
-                    <li data-i18n="price-c2-l1">فهم سريع للجمهور</li>
-                    <li data-i18n="price-c2-l2">تصميم صفحات الموقع</li>
-                    <li data-i18n="price-c2-l3">بناء الفرونت إند</li>
-                    <li data-i18n="price-c2-l4">إطلاق ومتابعة أسبوع</li>
-                </ul>
-                <button class="btn-block" onclick="openPricingModal('price-c2-h', 'price-desc-2')" data-i18n="btn-details" style="background-color: var(--bg-color); color: var(--text-light);">تفاصيل (About)</button>
-            </div>
-
-            <div class="pricing-card orig-pkg" id="orig-pkg3">
-                <h3 data-i18n="price-c3-h">شراكة</h3>
-                <p data-i18n="price-c3-p">لو حصل شغل شهري بعدين</p>
-                <div id="price-tag-3" class="price-display-tag"></div>
-                <ul>
-                    <li data-i18n="price-c3-l1">أيام تصميم وبناء للمواقع</li>
-                    <li data-i18n="price-c3-l2">تعديل صفحات قائمة</li>
-                    <li data-i18n="price-c3-l3">تحسين مستمر</li>
-                    <li data-i18n="price-c3-l4">قناة مباشرة</li>
-                </ul>
-                <button class="btn-block btn-outline" onclick="openPricingModal('price-c3-h', 'price-desc-3')" data-i18n="btn-details">تفاصيل (About)</button>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="section-header">
-            <h2 data-i18n="contact-h">«الواجهة مش ديكور. دي أول جملة يقولها منتجك للزبون.»</h2>
-            <p data-i18n="contact-p">فكرة. ويب ديزاين وفرونت إند. بنفضل لحد ما شكل الموقع يخلص.</p>
-        </div>
-        
-        <div id="form-view" class="form-container">
-            <div class="form-info">
-                <span class="hero-subtitle" data-i18n="form-sub">START HERE</span>
-                <h3 data-i18n="form-h">ابعت الفكرة زي ما هي.</h3>
-                <p data-i18n="form-p1">مش محتاج عرض تقديمي. اسمك، طريقة نكلمك بيها، وسطرين عن اللي نفسك الزبون يحس بيه.</p>
-                <p style="margin-top: 20px; font-size: 14px;" data-i18n="form-p2">الرد خلال يوم عمل. الطاقة الحالية للاسف : مشروعان في الشهر فقط وبنعرفك في البرايفت احنا هنبدء شغلك امتي .</p>
-            </div>
-            <div class="form-inputs">
-                <div class="form-group">
-                    <label data-i18n="lbl-name">الاسم</label>
-                    <input type="text" id="userName" class="form-control">
-                </div>
-                <div style="display: flex; gap: 15px;">
-                    <div class="form-group" style="flex: 1;">
-                        <label data-i18n="lbl-type">نوع الشغل</label>
-                        <select id="workType" class="form-control">
-                            <option value="full" data-i18n="opt-1">موقع كامل</option>
-                            <option value="landing" data-i18n="opt-2">صفحة هبوط</option>
-                            <option value="ui" data-i18n="opt-3">تصميم واجهة فقط</option>
-                        </select>
+                <div class="hero-stats" id="heroStats">
+                    <div class="stat-item">
+                        <span class="stat-num" id="stat1Val" data-count="15" data-suffix="+">15+</span>
+                        <span class="stat-label" data-i18n="stat-1">واجهة ونموذج رقمي</span>
                     </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label data-i18n="lbl-contact">إيميل أو تليفون</label>
-                        <input type="text" id="userContact" class="form-control">
+                    <div class="stat-item">
+                        <span class="stat-num" id="stat2Val" data-count="24" data-suffix="h">24h</span>
+                        <span class="stat-label" data-i18n="stat-2">متوسط سرعة الرد</span>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label data-i18n="lbl-idea">الفكرة</label>
-                    <textarea id="userIdea" class="form-control" data-i18n-placeholder="placeholder-idea" placeholder="محتاج موقع لمخبز، والزبون يلاقي المنيو في ثواني..."></textarea>
-                </div>
-                <button class="btn-primary" style="width: 100%;" onclick="generateBrief()" data-i18n="btn-submit">جهّز الطلب</button>
-            </div>
-        </div>
-
-        <div id="result-view" class="result-box">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 40px;">
-                <div style="flex: 1;">
-                    <span class="hero-subtitle" data-i18n="res-sub">RECEIVED</span>
-                    <h3 style="font-size: 2rem; margin-bottom: 10px;" id="res-h-wrapper">جهّزنا طلبك، <span id="displayName"></span>.</h3>
-                    <p style="color: var(--text-muted);" data-i18n="res-p">انسخ الملخص وابعته لفريق فكرة على الإيميل أو الواتساب. هنرد خلال يوم عمل.</p>
-                    <div class="result-content" id="finalText"></div>
-                    <div style="display: flex; gap: 15px;">
-                        <button class="btn-primary" onclick="copyBrief()" data-i18n="btn-copy"><i class="fa-regular fa-copy"></i> انسخ الرسالة</button>
-                        <button class="btn-outline btn-block" style="width: auto; padding: 10px 20px;" onclick="resetForm()" data-i18n="btn-reset">طلب تاني</button>
+                    <div class="stat-item">
+                        <span class="stat-num" id="stat3Val" data-count="100" data-suffix="%">100%</span>
+                        <span class="stat-label" data-i18n="stat-3">متجاوب للموبايل أولاً</span>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
+            <!-- Interactive Floating Showcase Deck -->
+            <div class="hero-visual reveal visible" style="--delay: 140ms;">
+                <div class="visual-glow-ring"></div>
+                <div class="showcase-deck">
+                    <div class="float-badge-card">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span data-i18n="hero-float-badge">تصميم يخطف العين في 3 ثواني</span>
+                    </div>
+
+                    <div class="float-window float-main">
+                        <div class="win-bar">
+                            <span class="win-dot r"></span>
+                            <span class="win-dot y"></span>
+                            <span class="win-dot g"></span>
+                            <span class="win-url">fikra.studio / preview</span>
+                        </div>
+                        <div class="float-main-body">
+                            <div class="mock-hero-card">
+                                <div class="mock-hero-top">
+                                    <span style="font-family: var(--font-en); font-size: 0.72rem; font-weight: 800; color: var(--neon-lavender); letter-spacing: 1px;">FIKRA UI</span>
+                                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-pop); font-size: 0.85rem;"></i>
+                                </div>
+                                <div class="mock-line accent"></div>
+                                <div class="mock-line med"></div>
+                                <div class="mock-line short"></div>
+                            </div>
+                            <div class="mock-mini-grid">
+                                <div class="mock-mini-tile"><i class="fa-solid fa-mobile-screen"></i><span></span></div>
+                                <div class="mock-mini-tile"><i class="fa-solid fa-wand-magic-sparkles"></i><span></span></div>
+                                <div class="mock-mini-tile"><i class="fa-solid fa-gauge-high"></i><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="float-window float-chart">
+                        <div class="chart-head">
+                            <span data-i18n="hero-float-chart">سرعة والأداء</span>
+                            <span class="chart-badge">99/100</span>
+                        </div>
+                        <div class="mini-bars">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ticker Marquee (Interactive Showcase Stories) -->
+        <div class="ticker-section" id="section-ticker">
+            <div class="ticker-hint">
+                <i class="fa-solid fa-hand-pointer"></i>
+                <span data-i18n="ticker-hint">اضغط على أي عبارة في الشريط عشان تشوف الكواليس وخبراتنا</span>
+            </div>
+            <div class="ticker-wrap">
+                <div class="ticker-track" id="tickerContainer">
+                    <div class="ticker-group" id="tickerGroupA"></div>
+                    <div class="ticker-group" id="tickerGroupB" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="port-sub">SELECTED DIRECTIONS</span>
+                <h2 data-i18n="port-title">أسلوب الشغل، مش شعارات مستعارة.</h2>
+                <p data-i18n="port-p">نماذج مواقع وواجهات. مش تطبيقات، ومش شعارات عملاء مستعارة. لما نشتغل على فكرتك، الاسم يبقى بتاعك.</p>
+            </div>
+
+            <div class="portfolio-filters reveal" id="portfolioFilters">
+                <button class="filter-btn active" data-filter="all" data-i18n="flt-all">الكل</button>
+                <button class="filter-btn" data-filter="restaurant" data-i18n="flt-restaurant">مطاعم</button>
+                <button class="filter-btn" data-filter="education" data-i18n="flt-education">تعليم</button>
+                <button class="filter-btn" data-filter="ecommerce" data-i18n="flt-ecommerce">متاجر</button>
+                <button class="filter-btn" data-filter="corporate" data-i18n="flt-corporate">شركات</button>
+                <button class="filter-btn" data-filter="dashboard" data-i18n="flt-dashboard">لوحات تحكم</button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+        </section>
+
+        <!-- Features / Why Us -->
+        <section id="features">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="feat-sub">WHY FIKRA</span>
+                <h2 data-i18n="feat-title">ليه تختار فكرة وتكبر دماغك؟</h2>
+                <p data-i18n="feat-p">إحنا مش بنعمل أي شغل وخلاص، إحنا بنعمل مواقع تعيش معاك وتكبر البزنس بتاعك.</p>
+            </div>
+            <div class="features-grid" id="featuresGrid"></div>
+        </section>
+
+        <!-- Services -->
+        <section id="services">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="srv-sub">WHAT WE MAKE</span>
+                <h2 data-i18n="srv-title">من الرسمة لحد ما الموقع يفتح.</h2>
+                <p data-i18n="srv-p">كل خطوة مدروسة عشان تطلع بواجهة جاهزة تشتغل وتجيب نتيجة من أول يوم.</p>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </section>
+
+        <!-- Work Process Timeline -->
+        <section id="process">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="proc-sub">HOW WE WORK</span>
+                <h2 data-i18n="proc-title">رحلة فكرتك معانا في 4 خطوات.</h2>
+                <p data-i18n="proc-p">خطوات واضحة ومنظمة من أول رسالة لحد ما تستلم موقعك لايف.</p>
+            </div>
+            <div class="process-grid" id="processGrid">
+                <div class="process-step reveal">
+                    <div class="process-num">01</div>
+                    <h3 data-i18n="proc-1-h">نفهم فكرتك</h3>
+                    <p data-i18n="proc-1-p">بنسمع هدفك وجمهورك وبنحدد أهم رسالة لازم الزبون يفهمها من أول نظرة.</p>
+                </div>
+                <div class="process-step reveal" style="--delay: 80ms;">
+                    <div class="process-num">02</div>
+                    <h3 data-i18n="proc-2-h">الاتجاه البصري والواجهة</h3>
+                    <p data-i18n="proc-2-p">بنرسم الشكل والألوان والتجربة على الموبايل قبل الديسكتوب عشان كل تفصيلة تكون موزونة.</p>
+                </div>
+                <div class="process-step reveal" style="--delay: 160ms;">
+                    <div class="process-num">03</div>
+                    <h3 data-i18n="proc-3-h">البناء والتفاعل</h3>
+                    <p data-i18n="proc-3-p">كود فرونت إند نظيف، سريع، مع أنيميشن ناعمة وتجربة استخدام سلسة على كل الشاشات.</p>
+                </div>
+                <div class="process-step reveal" style="--delay: 240ms;">
+                    <div class="process-num">04</div>
+                    <h3 data-i18n="proc-4-h">الإطلاق والمتابعة</h3>
+                    <p data-i18n="proc-4-p">مراجعة شاملة قبل التسليم، إطلاق لايف، ومتابعة مباشرة لأي تعديل أو استفسار.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing / Engagements -->
+        <section id="pricing">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="price-sub">ENGAGEMENTS</span>
+                <h2 data-i18n="price-title">اختار حجم البداية.</h2>
+                <p data-i18n="price-p1">الشغل الحالي فريلانس على المواقع. الباقات سميناها كمرجع للحجم، مش هنشتغل بيها كسيستم دلوقتي. السعر بعد ما نسمع الفكرة.</p>
+                <p style="margin-top: 8px; color: var(--neon-lavender); font-size: 0.95rem;" data-i18n="price-p2">الاسعار بتتحدد في البرايفيت حسب شغلك انت , مفيش سعر ثابت انت اللي بتحدد اللي يعجبك من البدايه</p>
+            </div>
+            <div class="pricing-grid" id="pricingGrid"></div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="test-sub">CLIENT NOTES</span>
+                <h2 data-i18n="test-title">اللي جربوا الشغل مع فكرة.</h2>
+                <p data-i18n="test-p">انطباعات حقيقية عن سرعة التواصل، نقاء التصميم، وسهولة تجربة الاستخدام.</p>
+            </div>
+            <div class="testimonials-grid" id="testimonialsGrid"></div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section id="faq">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="faq-sub">FAQ</span>
+                <h2 data-i18n="faq-title">أسئلة بتتكرر كتير.</h2>
+                <p data-i18n="faq-p">إجابات سريعة قبل ما تبدأ معانا عشان الصورة تكون واضحة من البداية.</p>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+        </section>
+
+        <!-- Contact / Interactive Project Brief -->
+        <section id="contact">
+            <div class="section-header reveal">
+                <span class="hero-subtitle" data-i18n="contact-sub">LET'S BUILD</span>
+                <h2 data-i18n="contact-h">«الواجهة مش ديكور. دي أول جملة يقولها منتجك للزبون.»</h2>
+                <p data-i18n="contact-p">فكرة. ويب ديزاين وفرونت إند. بنفضل لحد ما شكل الموقع يخلص.</p>
+            </div>
+
+            <div id="form-view" class="form-container reveal">
+                <div class="form-info">
+                    <span class="hero-subtitle" data-i18n="form-sub">START HERE</span>
+                    <h3 data-i18n="form-h">ابعت الفكرة زي ما هي.</h3>
+                    <p data-i18n="form-p1">مش محتاج عرض تقديمي. اسمك، طريقة نكلمك بيها، وسطرين عن اللي نفسك الزبون يحس بيه.</p>
+                    <p style="margin-top: 14px; font-size: 0.92rem; color: var(--text-muted);" data-i18n="form-p2">الرد خلال يوم عمل. الطاقة الحالية للاسف : مشروعان في الشهر فقط وبنعرفك في البرايفت احنا هنبدء شغلك امتي .</p>
+
+                    <div class="contact-meta-list">
+                        <div class="contact-meta-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <span data-i18n="meta-reply">متوسط الرد خلال أقل من 24 ساعة</span>
+                        </div>
+                        <div class="contact-meta-item">
+                            <svg class="brand-svg meta-wa-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.94 11.94 0 0 0 5.86 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.3c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.46 9.9-9.94 9.9zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+                            <span data-i18n="meta-wa">تواصل مباشر مع فريق التطوير</span>
+                        </div>
+                        <div class="contact-meta-item">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="meta-mobile">كل تصميم جاهز للموبايل قبل الديسكتوب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-inputs">
+                    <div class="form-group">
+                        <label for="userName" data-i18n="lbl-name">الاسم</label>
+                        <input type="text" id="userName" class="form-control" placeholder="اكتب اسمك">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="workType" data-i18n="lbl-type">نوع الشغل</label>
+                            <select id="workType" class="form-control">
+                                <option value="full" data-i18n="opt-1">موقع كامل</option>
+                                <option value="landing" data-i18n="opt-2">صفحة هبوط</option>
+                                <option value="ui" data-i18n="opt-3">تصميم واجهة فقط</option>
+                                <option value="dashboard" data-i18n="opt-4">لوحة تحكم (Dashboard)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="userContact" data-i18n="lbl-contact">إيميل أو تليفون</label>
+                            <input type="text" id="userContact" class="form-control" placeholder="010... / mail@...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="lbl-scale">حجم المشروع التقريبي</label>
+                        <div class="budget-chips" id="scaleChips">
+                            <button type="button" class="chip-btn active" data-val="شرارة / بداية سريعة" data-en="Spark / Quick Start" onclick="selectScaleChip(this)">شرارة</button>
+                            <button type="button" class="chip-btn" data-val="منتج / موقع كامل" data-en="Product / Full Site" onclick="selectScaleChip(this)">منتج</button>
+                            <button type="button" class="chip-btn" data-val="شراكة / تطوير مستمر" data-en="Partnership / Ongoing" onclick="selectScaleChip(this)">شراكة</button>
+                            <button type="button" class="chip-btn" data-val="لسه بحدد" data-en="Not sure yet" onclick="selectScaleChip(this)">لسه بحدد</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userIdea" data-i18n="lbl-idea">الفكرة</label>
+                        <textarea id="userIdea" class="form-control" data-i18n-placeholder="placeholder-idea" placeholder="محتاج موقع لمخبز، والزبون يلاقي المنيو في ثواني..."></textarea>
+                    </div>
+
+                    <button class="btn-primary btn-block btn-lg" onclick="generateBrief()" data-i18n="btn-submit">
+                        <span>جهّز الطلب</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-view" class="result-box">
+                <span class="hero-subtitle" style="color: var(--accent-emerald);" data-i18n="res-sub">RECEIVED</span>
+                <h3 style="font-size: 1.9rem; margin: 8px 0 10px;" id="res-h-wrapper">جهّزنا طلبك، <span id="displayName"></span>.</h3>
+                <p style="color: var(--text-secondary);" data-i18n="res-p">انسخ الملخص وابعته لفريق فكرة على الإيميل أو الواتساب. هنرد خلال يوم عمل.</p>
+                <div class="result-content" id="finalText"></div>
+                <div class="result-actions">
+                    <a id="sendWhatsappBrief" href="#" target="_blank" class="btn-whatsapp">
+                        <svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.94 11.94 0 0 0 5.86 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.3c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.46 9.9-9.94 9.9zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+                        <span data-i18n="btn-send-wa">ابعته على واتساب مباشرة</span>
+                    </a>
+                    <button class="btn-primary" onclick="copyBrief()" data-i18n="btn-copy">
+                        <i class="fa-regular fa-copy"></i> انسخ الرسالة
+                    </button>
+                    <button class="btn-outline" onclick="resetForm()" data-i18n="btn-reset">
+                        <i class="fa-solid fa-rotate-right"></i> طلب تاني
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
     <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <a href="#" class="logo-text" style="font-size: 24px; margin-bottom: 15px; display: block;">FIKRA</a>
-                <p data-i18n="ft-p">فريق فكرة اللي دايماً في ضهرك، بنبني واجهات تعيش وتكبر معاك.</p>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/people/Fikra/61595451843989/?rdid=wr7QZMSoleLr4Z9N&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1JqrNAkBsV%2F"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/fikra_digital1?srtk=MXhtYWhoeGRkYTNtYw=="><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://wa.me/201022792130?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" ><i class="fa-brands fa-whatsapp"></i></a>
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo-link" style="margin-bottom: 16px;">
+                        <img src="fikra-logo.svg" alt="FIKRA" class="logo-img">
+                        <span class="logo-text">FIKRA<span>.</span></span>
+                    </a>
+                    <p id="footerBio" data-i18n="ft-p">فريق فكرة اللي دايماً في ضهرك، بنبني واجهات تعيش وتكبر معاك.</p>
+                    <div class="social-icons" id="socialIconsContainer">
+                        <a href="https://www.facebook.com/people/Fikra/61595451843989/?rdid=wr7QZMSoleLr4Z9N&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1JqrNAkBsV%2F" target="_blank" aria-label="Facebook"><svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+                        <a href="https://www.instagram.com/fikra_digital1?srtk=MXhtYWhoeGRkYTNtYw==" target="_blank" aria-label="Instagram"><svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="https://wa.me/201022792130?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" aria-label="WhatsApp"><svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.94 11.94 0 0 0 5.86 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.3c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.46 9.9-9.94 9.9zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="footer-col">
-                <h4 data-i18n="ft-h1">فريق العمل وتواصل</h4>
-                <div class="team-contacts">
-                    <div class="team-member"><span data-i18n="team-1">Dev:Youssef Ahmed:</span> <a href="https://wa.me/201558438428?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
-                    <div class="team-member"><span data-i18n="team-2">Dev:Mohamed Abdelhady:</span> <a href="https://wa.me/201117219229?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
-                    <div class="team-member"><span data-i18n="team-3">Dev:Mohamed Tarek:</span> <a href="https://wa.me/201095824447?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
-                    <div class="team-member"><span data-i18n="team-4">Dev:Ibrahim Mohamed:</span> <a href="https://wa.me/201121726048?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
-                </div>
-            </div>
 
-            <div class="footer-col">
-                <h4 data-i18n="ft-h2">روابط سريعة</h4>
-                <a href="#portfolio" data-i18n="nav-portfolio">أعمالنا</a>
-                <a href="#services" data-i18n="nav-services">خدماتنا</a>
-                <a href="#pricing" data-i18n="nav-pricing">الباقات</a>
-                <a href="#contact" data-i18n="nav-contact">تواصل معنا</a>
+                <div class="footer-col">
+                    <h4 data-i18n="ft-h1">فريق العمل وتواصل</h4>
+                    <div class="team-contacts" id="teamContactsContainer">
+                        <div class="team-member"><span data-i18n="team-1">Dev:يوسف احمد:</span> <a href="https://wa.me/201558438428?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
+                        <div class="team-member"><span data-i18n="team-2">Dev:محمد عبدالهادي:</span> <a href="https://wa.me/201117219229?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
+                        <div class="team-member"><span data-i18n="team-3">Dev:محمد طارق:</span> <a href="https://wa.me/201095824447?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
+                        <div class="team-member"><span data-i18n="team-4">Dev:إبراهيم محمد:</span> <a href="https://wa.me/201121726048?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" data-i18n="contact-now">تواصل الان</a></div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="ft-h2">روابط سريعة</h4>
+                    <a href="#portfolio" class="ft-link" data-i18n="nav-portfolio">أعمالنا</a>
+                    <a href="#services" class="ft-link" data-i18n="nav-services">خدماتنا</a>
+                    <a href="#process" class="ft-link" data-i18n="nav-process">طريقة الشغل</a>
+                    <a href="#pricing" class="ft-link" data-i18n="nav-pricing">الباقات</a>
+                    <a href="#contact" class="ft-link" data-i18n="nav-contact">تواصل معنا</a>
+                </div>
             </div>
-        </div>
-        <div class="copyright">
-            <p><span data-i18n="copy">جميع الحقوق محفوظة © 2026 - FIKRA Creative Digital Studio</span><span id="secretAdminTrigger" class="secret-dot">.</span></p>
+            <div class="copyright">
+                <p><span data-i18n="copy">جميع الحقوق محفوظة © 2026 - FIKRA Creative Digital Studio</span><span id="secretAdminTrigger" class="secret-dot">.</span></p>
+            </div>
         </div>
     </footer>
 
-    <!-- المودال الشامل الخاص ببطاقة التحكم للأدمن -->
-    <div id="adminModal" class="modal">
-        <div class="modal-content" style="max-width: 900px; max-height: 85vh; overflow-y: auto;">
-            <button class="close-btn" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div id="adminLoginForm">
-                <h2 style="color: var(--neon-lavender); margin-bottom: 20px; text-align: center;">لوحة الأدمن السرية</h2>
-                <div class="form-group">
-                    <label>البريد الإلكتروني للأدمن</label>
-                    <input type="email" id="adminEmail" class="form-control" placeholder="admin@fikra.com">
-                </div>
-                <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="adminPassword" class="form-control" placeholder="••••••••">
-                </div>
-                <button type="button" id="adminLoginBtn" class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="if(typeof window.loginAdmin==='function'){window.loginAdmin()}else{alert('السكربت لسه بيتحمل.')}">تسجيل الدخول</button>
-            </div>
-
-            <div id="adminDashboard" style="display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                    <h2 style="color: var(--neon-lavender); font-size: 1.5rem;">لوحة التحكم (FIKRA ADMIN)</h2>
-                    <span id="adminUserEmail" style="font-size: 0.85rem; color: var(--text-muted);"></span>
-                </div>
-
-                <!-- أزرار اختيار القسم (إنشاء / تعديل الأساسي / تعديل المضاف) -->
-                <div style="display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; flex-wrap: wrap;">
-                    <button class="btn-primary" id="modeCreateBtn" style="flex:1; border-radius: 10px;" onclick="if(window.switchAdminMode) window.switchAdminMode('create')">➕ قسم الإنشاء</button>
-                    <button class="btn-outline" id="modeEditOrigBtn" style="flex:1; border-radius: 10px; padding: 10px; border: 1px solid var(--neon-lavender); color: white;" onclick="if(window.switchAdminMode) window.switchAdminMode('edit-orig')">🛠️ تعديل الأساسي</button>
-                    <button class="btn-outline" id="modeEditAddedBtn" style="flex:1; border-radius: 10px; padding: 10px; border: 1px solid var(--neon-lavender); color: white;" onclick="if(window.switchAdminMode) window.switchAdminMode('edit-added')">✏️ تعديل المُضاف</button>
-                </div>
-
-                <!-- ================= قسم الإنشاء ================= -->
-                <div id="create-mode-container">
-                    <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; white-space: nowrap; padding-bottom: 5px;">
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-new-card">نموذج أعمال جديد</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-features">ميزة جديدة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-services">خدمة جديدة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-packages">باقة جديدة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-new-ticker">شريط متحرك</button>
-                    </div>
-
-                    <div id="tab-new-card" class="admin-tab-content">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إضافة مشروع جديد للمعرض:</h4>
-                        <div class="form-group"><label>عنوان المشروع</label><input type="text" id="newCardTitle" class="form-control"></div>
-                        <div class="form-group"><label>الوصف المختصر</label><input type="text" id="newCardDesc" class="form-control"></div>
-                        <div class="form-group"><label>الرابط</label><input type="url" id="newCardUrl" class="form-control"></div>
-                        <div class="form-group"><label>رمز الأيقونة (FontAwesome)</label><input type="text" id="newCardIcon" class="form-control" placeholder="fa-solid fa-globe"></div>
-                        <button id="addCardBtn" class="btn-primary" style="width: 100%;">إضافة المشروع</button>
-                    </div>
-
-                    <div id="tab-features" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إضافة ميزة جديدة (ليه تختار فكرة؟):</h4>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="featArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('featArTitle','featEnTitle')">ترجمة</button></label><input type="text" id="featEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="featArDesc" class="form-control" style="height:80px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('featArDesc','featEnDesc')">ترجمة</button></label><textarea id="featEnDesc" class="form-control" style="height:80px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>رمز الأيقونة (FontAwesome)</label><input type="text" id="featIcon" class="form-control" placeholder="fa-solid fa-star"></div>
-                        <button id="addFeatureBtn" class="btn-primary" style="width: 100%;">إضافة الميزة</button>
-                    </div>
-
-                    <div id="tab-services" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إضافة خدمة جديدة:</h4>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="srvArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('srvArTitle','srvEnTitle')">ترجمة</button></label><input type="text" id="srvEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="srvArDesc" class="form-control" style="height:80px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('srvArDesc','srvEnDesc')">ترجمة</button></label><textarea id="srvEnDesc" class="form-control" style="height:80px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الرقم (مثال: 05)</label><input type="text" id="srvNum" class="form-control" placeholder="05"></div>
-                        <button id="addServiceBtn" class="btn-primary" style="width: 100%;">إضافة الخدمة</button>
-                    </div>
-
-                    <div id="tab-packages" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إضافة باقة جديدة:</h4>
-                        
-                        <!-- إضافة زر إتاحة الباقة -->
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin-bottom: 15px;">
-                            <input type="checkbox" id="pkgAvailable" checked style="width: 20px; height: 20px;">
-                            <label for="pkgAvailable" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">العرض متاح للطلب حالياً (نشط)</label>
-                        </div>
-
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>اسم الباقة (عربي)</label><input type="text" id="pkgArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>اسم الباقة (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('pkgArTitle','pkgEnTitle')">ترجمة</button></label><input type="text" id="pkgEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>النبذة السريعة (عربي)</label><input type="text" id="pkgArSub" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>النبذة السريعة (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('pkgArSub','pkgEnSub')">ترجمة</button></label><input type="text" id="pkgEnSub" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>وصف المودال (عربي)</label><textarea id="pkgArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>وصف المودال (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('pkgArDesc','pkgEnDesc')">ترجمة</button></label><textarea id="pkgEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>المميزات عربي (افصل بـ ,)</label><textarea id="pkgArFeat" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>المميزات En <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('pkgArFeat','pkgEnFeat')">ترجمة</button></label><textarea id="pkgEnFeat" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>السعر / الملاحظة</label><input type="text" id="pkgPrice" class="form-control"></div>
-                        <button id="addPackageBtn" class="btn-primary" style="width: 100%;">إضافة الباقة</button>
-                    </div>
-
-                    <div id="tab-new-ticker" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إضافة نص للشريط المتحرك:</h4>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العبارة (عربي)</label><input type="text" id="newTickerAr" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العبارة (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('newTickerAr','newTickerEn')">ترجمة</button></label><input type="text" id="newTickerEn" class="form-control"></div>
-                        </div>
-                        <button id="addTickerBtn" class="btn-primary" style="width: 100%;">إضافة للشريط</button>
-                    </div>
-                </div>
-
-                <!-- ================= قسم تعديل الأساسي ================= -->
-                <div id="edit-orig-container" style="display:none;">
-                    <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; white-space: nowrap; padding-bottom: 5px;">
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-texts">النصوص الثابتة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-orig-projects">النماذج الـ 5 القديمة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-orig-features">المميزات الـ 4 القديمة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-orig-services">الخدمات الـ 4 القديمة</button>
-                    </div>
-
-                    <div id="tab-edit-texts" class="admin-tab-content">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل نصوص الموقع الثابتة (الهيرو، العناوين):</h4>
-                        <div class="form-group">
-                            <label>اختر النص</label>
-                            <select id="textKeySelect" class="form-control" onchange="if(window.loadEditText) window.loadEditText()">
-                                <option value="">-- اختر --</option>
-                                <option value="hero-title">العنوان الرئيسي (الهيرو)</option>
-                                <option value="hero-p2">النبذة تحت العنوان</option>
-                                <option value="hero-p">الوصف الرئيسي</option>
-                                <option value="contact-h">عنوان قسم التواصل</option>
-                            </select>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>النص (عربي)</label><textarea id="textArVal" class="form-control" style="height:80px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>النص (English) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('textArVal','textEnVal')">ترجمة</button></label><textarea id="textEnVal" class="form-control" style="height:80px;"></textarea></div>
-                        </div>
-                        <button id="saveTextBtn" class="btn-primary" style="width: 100%;" onclick="if(window.saveEditText) window.saveEditText()">حفظ النص الأساسي</button>
-                    </div>
-
-                    <div id="tab-edit-orig-projects" class="admin-tab-content" style="display:none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل أو إخفاء النماذج الـ 5 القديمة المتأسسة:</h4>
-                        <div class="form-group">
-                            <label>اختر المشروع الأساسي</label>
-                            <select id="origProjectSelect" class="form-control" onchange="if(window.loadEditOrigProject) window.loadEditOrigProject()">
-                                <option value="">-- اختر --</option>
-                                <option value="project1">المشروع 1 (مطاعم وطلبات)</option>
-                                <option value="project2">المشروع 2 (منصة تعليمية)</option>
-                                <option value="project3">المشروع 3 (E-Commerce)</option>
-                                <option value="project4">المشروع 4 (موقع شركة رسمي)</option>
-                                <option value="project5">المشروع 5 (لوحة تحكم)</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="origProjVisible" style="width: 20px; height: 20px;">
-                            <label for="origProjVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="origProjArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origProjArTitle','origProjEnTitle')">ترجمة</button></label><input type="text" id="origProjEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="origProjArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origProjArDesc','origProjEnDesc')">ترجمة</button></label><textarea id="origProjEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الرابط الجديد</label><input type="url" id="origProjUrl" class="form-control"></div>
-                        <button id="saveOrigProjBtn" class="btn-primary" style="width: 100%;" onclick="if(window.saveEditOrigProject) window.saveEditOrigProject()">حفظ مشروع أساسي</button>
-                    </div>
-
-                    <div id="tab-edit-orig-features" class="admin-tab-content" style="display:none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/إخفاء المميزات الـ 4 القديمة المتأسسة:</h4>
-                        <div class="form-group">
-                            <label>اختر الميزة الأساسية</label>
-                            <select id="origFeatSelect" class="form-control" onchange="if(window.loadEditOrigFeature) window.loadEditOrigFeature()">
-                                <option value="">-- اختر --</option>
-                                <option value="feat1">سرعة في الإنجاز</option>
-                                <option value="feat2">جودة بتنطق</option>
-                                <option value="feat3">إحنا شركائك</option>
-                                <option value="feat4">التواصل معاك مستمر</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="origFeatVisible" style="width: 20px; height: 20px;">
-                            <label for="origFeatVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="origFeatArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origFeatArTitle','origFeatEnTitle')">ترجمة</button></label><input type="text" id="origFeatEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="origFeatArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origFeatArDesc','origFeatEnDesc')">ترجمة</button></label><textarea id="origFeatEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الأيقونة</label><input type="text" id="origFeatIcon" class="form-control"></div>
-                        <button id="saveOrigFeatBtn" class="btn-primary" style="width: 100%;" onclick="if(window.saveEditOrigFeature) window.saveEditOrigFeature()">حفظ ميزة أساسية</button>
-                    </div>
-
-                    <div id="tab-edit-orig-services" class="admin-tab-content" style="display:none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/إخفاء الخدمات الـ 4 القديمة المتأسسة:</h4>
-                        <div class="form-group">
-                            <label>اختر الخدمة الأساسية</label>
-                            <select id="origSrvSelect" class="form-control" onchange="if(window.loadEditOrigService) window.loadEditOrigService()">
-                                <option value="">-- اختر --</option>
-                                <option value="srv1">تصميم واجهات المواقع</option>
-                                <option value="srv2">فرونت إند</option>
-                                <option value="srv3">صفحات بتخلّص القرار</option>
-                                <option value="srv4">اتجاه بصري للموقع</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="origSrvVisible" style="width: 20px; height: 20px;">
-                            <label for="origSrvVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="origSrvArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origSrvArTitle','origSrvEnTitle')">ترجمة</button></label><input type="text" id="origSrvEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="origSrvArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('origSrvArDesc','origSrvEnDesc')">ترجمة</button></label><textarea id="origSrvEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الرقم (مثال: 01)</label><input type="text" id="origSrvNum" class="form-control"></div>
-                        <button id="saveOrigSrvBtn" class="btn-primary" style="width: 100%;" onclick="if(window.saveEditOrigService) window.saveEditOrigService()">حفظ خدمة أساسية</button>
-                    </div>
-                </div>
-
-                <!-- ================= قسم تعديل المُضاف ================= -->
-                <div id="edit-added-container" style="display:none;">
-                    <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; white-space: nowrap; padding-bottom: 5px;">
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-card">النماذج المُضافة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-custom-features">المميزات المُضافة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-custom-services">الخدمات المُضافة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-package">الباقات المُضافة</button>
-                        <button class="btn-outline admin-tab-btn" style="flex:none; padding: 8px 15px; font-size: 14px;" data-tab="tab-edit-ticker">إدارة الشريط المتحرك</button>
-                    </div>
-
-                    <div id="tab-edit-card" class="admin-tab-content">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/حذف النماذج اللي إنت ضفتها جديد:</h4>
-                        <div class="form-group"><label>اختر النموذج</label><select id="editCardSelect" class="form-control" onchange="if(window.loadEditCard) window.loadEditCard()"></select></div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="editCardVisible" style="width: 20px; height: 20px;">
-                            <label for="editCardVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div class="form-group"><label>العنوان</label><input type="text" id="editCardTitle" class="form-control"></div>
-                        <div class="form-group"><label>الوصف</label><textarea id="editCardDesc" class="form-control" style="height:80px;"></textarea></div>
-                        <div class="form-group"><label>الرابط</label><input type="url" id="editCardUrl" class="form-control"></div>
-                        <div class="form-group"><label>الأيقونة</label><input type="text" id="editCardIcon" class="form-control"></div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn-primary" style="flex: 2;" onclick="if(window.saveEditCard) window.saveEditCard()">حفظ التعديلات</button>
-                            <button class="btn-outline" style="flex: 1; border-color: #ef4444; color: #ef4444;" onclick="if(window.deleteCustomCard) window.deleteCustomCard()">حذف نهائي</button>
-                        </div>
-                    </div>
-
-                    <div id="tab-edit-custom-features" class="admin-tab-content" style="display:none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/حذف المميزات المُضافة:</h4>
-                        <div class="form-group"><label>اختر الميزة</label><select id="editCustomFeatSelect" class="form-control" onchange="if(window.loadEditCustomFeature) window.loadEditCustomFeature()"></select></div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="editCustomFeatVisible" style="width: 20px; height: 20px;">
-                            <label for="editCustomFeatVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="editCustomFeatArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editCustomFeatArTitle','editCustomFeatEnTitle')">ترجمة</button></label><input type="text" id="editCustomFeatEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="editCustomFeatArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editCustomFeatArDesc','editCustomFeatEnDesc')">ترجمة</button></label><textarea id="editCustomFeatEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الأيقونة</label><input type="text" id="editCustomFeatIcon" class="form-control"></div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn-primary" style="flex: 2;" onclick="if(window.saveEditCustomFeature) window.saveEditCustomFeature()">حفظ ميزة مُضافة</button>
-                            <button class="btn-outline" style="flex: 1; border-color: #ef4444; color: #ef4444;" onclick="if(window.deleteCustomFeature) window.deleteCustomFeature()">حذف نهائي</button>
-                        </div>
-                    </div>
-
-                    <div id="tab-edit-custom-services" class="admin-tab-content" style="display:none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/حذف الخدمات المُضافة:</h4>
-                        <div class="form-group"><label>اختر الخدمة</label><select id="editCustomSrvSelect" class="form-control" onchange="if(window.loadEditCustomService) window.loadEditCustomService()"></select></div>
-                        <div class="form-group" style="display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                            <input type="checkbox" id="editCustomSrvVisible" style="width: 20px; height: 20px;">
-                            <label for="editCustomSrvVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهر للعملاء</label>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>العنوان (عربي)</label><input type="text" id="editCustomSrvArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>العنوان (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editCustomSrvArTitle','editCustomSrvEnTitle')">ترجمة</button></label><input type="text" id="editCustomSrvEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>الوصف (عربي)</label><textarea id="editCustomSrvArDesc" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>الوصف (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editCustomSrvArDesc','editCustomSrvEnDesc')">ترجمة</button></label><textarea id="editCustomSrvEnDesc" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>الرقم (مثال: 05)</label><input type="text" id="editCustomSrvNum" class="form-control"></div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn-primary" style="flex: 2;" onclick="if(window.saveEditCustomService) window.saveEditCustomService()">حفظ خدمة مُضافة</button>
-                            <button class="btn-outline" style="flex: 1; border-color: #ef4444; color: #ef4444;" onclick="if(window.deleteCustomService) window.deleteCustomService()">حذف نهائي</button>
-                        </div>
-                    </div>
-
-                    <div id="tab-edit-package" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">تعديل/حذف الباقات المُضافة:</h4>
-                        
-                        <div class="form-group"><label>اختر الباقة</label><select id="editPkgSelect" class="form-control" onchange="if(window.loadEditPkg) window.loadEditPkg()"></select></div>
-                        
-                        <div style="display:flex; flex-wrap:wrap; gap:15px; margin-bottom: 15px;">
-                            <div class="form-group" style="flex: 1; display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                                <input type="checkbox" id="editPkgVisible" style="width: 20px; height: 20px;">
-                                <label for="editPkgVisible" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">ظاهرة للعملاء</label>
-                            </div>
-                            <!-- إضافة زر تعديل إتاحة الباقة -->
-                            <div class="form-group" style="flex: 1; display:flex; align-items:center; gap:10px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;">
-                                <input type="checkbox" id="editPkgAvailable" style="width: 20px; height: 20px;">
-                                <label for="editPkgAvailable" style="margin:0; font-size:16px; color: var(--neon-lavender); font-weight:bold; cursor:pointer;">العرض متاح للطلب حالياً (نشط)</label>
-                            </div>
-                        </div>
-
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>اسم الباقة (عربي)</label><input type="text" id="editPkgArTitle" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>اسم (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editPkgArTitle','editPkgEnTitle')">ترجمة</button></label><input type="text" id="editPkgEnTitle" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>النبذة السريعة (عربي)</label><input type="text" id="editPkgArSub" class="form-control"></div>
-                            <div class="form-group" style="flex: 1;"><label>النبذة السريعة (En) <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editPkgArSub','editPkgEnSub')">ترجمة</button></label><input type="text" id="editPkgEnSub" class="form-control"></div>
-                        </div>
-                        <div style="display: flex; gap: 15px;">
-                            <div class="form-group" style="flex: 1;"><label>المميزات عربي (مفصول بـ ,)</label><textarea id="editPkgArFeat" class="form-control" style="height:60px;"></textarea></div>
-                            <div class="form-group" style="flex: 1;"><label>المميزات En <button type="button" class="translate-btn" onclick="if(window.autoTrans) window.autoTrans('editPkgArFeat','editPkgEnFeat')">ترجمة</button></label><textarea id="editPkgEnFeat" class="form-control" style="height:60px;"></textarea></div>
-                        </div>
-                        <div class="form-group"><label>السعر / الملاحظة</label><input type="text" id="editPkgPrice" class="form-control"></div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn-primary" style="flex: 2;" onclick="if(window.saveEditPkg) window.saveEditPkg()">حفظ تعديل الباقة</button>
-                            <button class="btn-outline" style="flex: 1; border-color: #ef4444; color: #ef4444;" onclick="if(window.deleteCustomPkg) window.deleteCustomPkg()">حذف نهائي</button>
-                        </div>
-                    </div>
-
-                    <div id="tab-edit-ticker" class="admin-tab-content" style="display: none;">
-                        <h4 style="margin-bottom: 10px; color: var(--neon-lavender);">إدارة نصوص الشريط المتحرك:</h4>
-                        <div id="tickerManageList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-                    </div>
-                </div>
-
-                <div style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; display: flex; gap: 10px;">
-                    <button class="btn-outline btn-block" style="flex: 1;" onclick="closeAdminModal()">إغلاق النافذة</button>
-                   <button type="button" id="adminLogoutBtn" class="btn-primary" style="flex: 1; background-color: #ef4444; color: white;" onclick="if(typeof window.logoutAdmin==='function'){window.logoutAdmin()}else{alert('Logout function not loaded')}">تسجيل الخروج</button>
-                </div>
-            </div>
-        </div>
+    <!-- Floating Quick Actions -->
+    <div class="floating-actions">
+        <button id="scrollTopBtn" class="fab-btn fab-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to Top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <a id="floatingWaBtn" href="https://wa.me/201022792130?text=مرحبا، اريد الاستفسار عن انشاء موقع" target="_blank" class="fab-btn fab-whatsapp" aria-label="WhatsApp">
+            <svg class="brand-svg fab-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.63a11.94 11.94 0 0 0 5.86 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.97.98-3.59-.24-.37a9.91 9.91 0 0 1-1.52-5.3c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.03 7.03 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.46 9.9-9.94 9.9zm5.45-7.44c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+        </a>
     </div>
 
-    <!-- Modals -->
-    <div id="projectModal" class="modal">
+    <!-- =====================================================================
+         Project Case Study Modal
+         ===================================================================== -->
+    <div id="projectModal" class="modal" onclick="if(event.target===this) closeModal()">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
-            <h2 id="modalTitle" style="color: var(--neon-lavender); margin-bottom: 15px;"></h2>
-            <p id="modalDesc" style="font-size: 1.1rem; margin-bottom: 20px;"></p>
-            <a href="#" id="modalLink" target="_blank" class="btn-primary" style="display: inline-block; margin-bottom: 10px;" data-i18n="modal-link-btn">رابط المشروع مباشرة</a>
-            <p id="modalVersion" style="display: none; margin-bottom: 30px; color: var(--neon-lavender); font-size: 0.95rem; font-weight: 600;"></p>
-            <h4 style="margin-bottom: 15px; color: var(--text-muted);" data-i18n="modal-sim">مشاريع مشابهة:</h4>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <span style="background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 15px; font-size: 14px;" data-i18n="sim-1">تطبيق مطعم 1</span>
-                <span style="background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 15px; font-size: 14px;" data-i18n="sim-2">موقع كافيه 2</span>
-                <span style="background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 15px; font-size: 14px;" data-i18n="sim-3">منصة حجز 3</span>
-                <span style="background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 15px; font-size: 14px;" data-i18n="sim-4">لوحة تحكم 4</span>
+            <button class="close-btn" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-hero-banner" id="modalBanner">
+                <i class="fa-solid fa-globe banner-icon" id="modalBannerIcon"></i>
+            </div>
+            <div class="modal-body-pad">
+                <div class="modal-meta-row" id="modalMetaRow">
+                    <span id="modalCategoryPill" class="pill-tag orig"></span>
+                    <span id="modalVersion" class="pill-tag custom" style="display: none;"></span>
+                </div>
+                <h2 id="modalTitle" style="color: var(--text-light); font-size: 1.75rem; font-weight: 800; margin-bottom: 12px;"></h2>
+                <p id="modalDesc" style="font-size: 1.04rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 18px;"></p>
+                <div id="modalTags" class="portfolio-tags" style="margin-bottom: 24px;"></div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px;">
+                    <a href="#" id="modalLink" target="_blank" class="btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span data-i18n="modal-link-btn">رابط المشروع مباشرة</span>
+                    </a>
+                    <button type="button" id="modalRequestSimilar" class="btn-secondary" onclick="requestSimilarFromModal()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span data-i18n="modal-req-btn">اطلب تصميم مشابه</span>
+                    </button>
+                </div>
+
+                <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px;">
+                    <h4 style="margin-bottom: 12px; font-size: 0.92rem; color: var(--text-muted);" data-i18n="modal-sim">مشاريع مشابهة:</h4>
+                    <div id="modalSimilarList" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div id="pricingModal" class="modal">
-        <div class="modal-content" style="max-width: 500px; text-align: center;">
-            <button class="close-btn" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></button>
-            <h2 id="pricingModalTitle" style="color: var(--neon-lavender); margin-bottom: 20px; font-size: 2rem;"></h2>
-            <p id="pricingModalDesc" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 30px;"></p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px;">
-                <a href="#contact" onclick="closePricingModal()" class="btn-primary" style="display: block; width: 100%; font-size: 1.1rem;" data-i18n="modal-subscribe">هل ترغب في الاشتراك الآن؟</a>
+    <!-- Interactive Ticker Story Modal (Browse Like Studio Highlights) -->
+    <div id="tickerStoryModal" class="modal" onclick="if(event.target===this) closeTickerStory()">
+        <div class="modal-content story-modal-content">
+            <button class="close-btn" onclick="closeTickerStory()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="story-hero-glow">
+                <div class="story-icon-orb"><i id="storyIcon" class="fa-solid fa-lightbulb"></i></div>
+                <span id="storyBadge" class="pill-tag orig"></span>
+            </div>
+            <div class="modal-body-pad" style="padding-top: 10px; text-align: center;">
+                <h2 id="storyTitle" class="story-title"></h2>
+                <div id="storyStats" class="story-stats-row"></div>
+                <p id="storyDesc" class="story-desc"></p>
+                <div id="storyPoints" class="story-points-list"></div>
+                <div class="story-actions">
+                    <a href="#portfolio" class="btn-primary" onclick="closeTickerStory()">
+                        <i class="fa-regular fa-eye"></i> <span data-i18n="story-btn-work">شوف أعمالنا</span>
+                    </a>
+                    <button type="button" class="btn-secondary" onclick="startIdeaFromStory()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="story-btn-start">ابدأ فكرتك</span>
+                    </button>
+                </div>
+                <div class="story-nav-bar">
+                    <button type="button" class="icon-action-btn" onclick="stepTickerStory(-1)" title="السابق">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <span id="storyCounter" class="story-counter">1 / 8</span>
+                    <button type="button" class="icon-action-btn" onclick="stepTickerStory(1)" title="التالي">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-<style>
-.translate-btn {
-    background:none; 
-    border:none; 
-    color:var(--neon-lavender); 
-    cursor:pointer; 
-    font-size: 12px;
-}
-.translate-btn:hover { text-decoration: underline; }
-.ticker-item-manage {
-    display: flex; justify-content: space-between; align-items: center; 
-    background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;
-}
-.admin-tab-btn { margin-bottom: 5px; }
-</style>
-<script src="script.js"></script>
-<script type="module" src="scripts.js"></script>
+    <!-- Pricing Details Modal -->
+    <div id="pricingModal" class="modal" onclick="if(event.target===this) closePricingModal()">
+        <div class="modal-content" style="max-width: 540px;">
+            <button class="close-btn" onclick="closePricingModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body-pad" style="text-align: center; padding-top: 42px;">
+                <span class="hero-subtitle" data-i18n="price-sub">ENGAGEMENTS</span>
+                <h2 id="pricingModalTitle" style="color: var(--neon-lavender); margin-bottom: 10px; font-size: 2rem; font-weight: 800;"></h2>
+                <div id="pricingModalPrice" class="price-display-tag" style="display: block; margin-bottom: 14px;"></div>
+                <p id="pricingModalDesc" style="font-size: 1.02rem; line-height: 1.85; color: var(--text-secondary); margin-bottom: 24px;"></p>
+                <div id="pricingModalFeatures" style="text-align: start; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 16px 20px; margin-bottom: 24px;"></div>
+                <a href="#contact" id="pricingSubscribeBtn" onclick="selectPackageForBrief()" class="btn-primary btn-block btn-lg" data-i18n="modal-subscribe">هل ترغب في الاشتراك الآن؟</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FIKRA ADMIN STUDIO CMS v2.0 (Full-Screen Dashboard)
+         ===================================================================== -->
+    <div id="adminModal" class="admin-modal" onclick="if(event.target===this) closeAdminModal()">
+
+        <!-- Login Screen -->
+        <div id="adminLoginForm" class="admin-login-box">
+            <button class="close-btn" onclick="closeAdminModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="admin-login-brand">
+                <img src="fikra-logo.svg" alt="FIKRA">
+                <h2 style="font-size: 1.45rem; font-weight: 800;">FIKRA Studio CMS</h2>
+                <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">بوابة التحكم الكاملة في الموقع</p>
+            </div>
+            <div class="form-group">
+                <label for="adminEmail">البريد الإلكتروني للأدمن</label>
+                <input type="email" id="adminEmail" class="form-control" placeholder="admin@fikra.com" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">كلمة المرور</label>
+                <input type="password" id="adminPassword" class="form-control" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter'){if(typeof window.loginAdmin==='function'){window.loginAdmin()}else if(window.showToast){window.showToast(location.protocol==='file:'?'تسجيل الدخول يتطلب تشغيل الموقع على سيرفر (مثل Live Server أو استضافة) وليس file://':'لم يتم تحميل Firebase بعد — تأكد من اتصال الإنترنت', 'error')}}">
+            </div>
+            <button type="button" id="adminLoginBtn" class="btn-primary btn-block btn-lg" style="margin-top: 8px;" onclick="if(typeof window.loginAdmin==='function'){window.loginAdmin()}else if(window.showToast){window.showToast(location.protocol==='file:'?'تسجيل الدخول يتطلب تشغيل الموقع على سيرفر (مثل Live Server أو استضافة) وليس file://':'لم يتم تحميل Firebase بعد — تأكد من اتصال الإنترنت', 'error')}else{alert('لم يتم تحميل Firebase بعد — شغّل الموقع على سيرفر محلي أو استضافة.')}">
+                <i class="fa-solid fa-right-to-bracket"></i> <span>تسجيل الدخول</span>
+            </button>
+        </div>
+
+        <!-- Authenticated Studio CMS Shell -->
+        <div id="adminDashboard" class="admin-shell">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar" id="adminSidebar">
+                <div class="admin-sidebar-brand">
+                    <img src="fikra-logo.svg" alt="FIKRA">
+                    <div>
+                        <span class="title">FIKRA CMS</span>
+                        <span class="sub">v2.0 Studio Control</span>
+                    </div>
+                </div>
+
+                <span class="admin-nav-group-label">الرئيسية</span>
+                <button class="admin-nav-btn active" data-panel="panel-overview" onclick="window.switchCmsPanel('panel-overview', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-chart-pie"></i> نظرة عامة</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-leads" onclick="window.switchCmsPanel('panel-leads', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-inbox"></i> الطلبات الواردة</span>
+                    <span class="nav-count alert" id="count-leads">0</span>
+                </button>
+
+                <span class="admin-nav-group-label">إدارة المحتوى</span>
+                <button class="admin-nav-btn" data-panel="panel-projects" onclick="window.switchCmsPanel('panel-projects', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-layer-group"></i> المشاريع</span>
+                    <span class="nav-count" id="count-projects">0</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-packages" onclick="window.switchCmsPanel('panel-packages', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-tags"></i> الباقات والأسعار</span>
+                    <span class="nav-count" id="count-packages">0</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-features" onclick="window.switchCmsPanel('panel-features', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-star"></i> المميزات (ليه إحنا؟)</span>
+                    <span class="nav-count" id="count-features">0</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-services" onclick="window.switchCmsPanel('panel-services', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-briefcase"></i> الخدمات</span>
+                    <span class="nav-count" id="count-services">0</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-ticker" onclick="window.switchCmsPanel('panel-ticker', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-ribbon"></i> الشريط المتحرك</span>
+                    <span class="nav-count" id="count-ticker">0</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-social-proof" onclick="window.switchCmsPanel('panel-social-proof', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-comments"></i> الآراء والأسئلة</span>
+                </button>
+
+                <span class="admin-nav-group-label">الهوية والنظام</span>
+                <button class="admin-nav-btn" data-panel="panel-texts" onclick="window.switchCmsPanel('panel-texts', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-font"></i> النصوص والفريق</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-appearance" onclick="window.switchCmsPanel('panel-appearance', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-palette"></i> المظهر والألوان</span>
+                </button>
+                <button class="admin-nav-btn" data-panel="panel-system" onclick="window.switchCmsPanel('panel-system', this)">
+                    <span class="label-wrap"><i class="fa-solid fa-shield-halved"></i> الصلاحيات والنسخ</span>
+                </button>
+
+                <div class="admin-sidebar-footer">
+                    <div style="padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 0.78rem; color: var(--text-muted); word-break: break-all;">
+                        <i class="fa-solid fa-user-shield" style="color: var(--accent-pop);"></i>
+                        <span id="adminUserEmail" style="margin-inline-start: 6px; color: var(--text-light);"></span>
+                    </div>
+                    <button type="button" id="adminLogoutBtn" class="btn-danger" style="width: 100%; justify-content: center;" onclick="if(window.logoutAdmin) window.logoutAdmin()">
+                        <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Panel Area -->
+            <div class="admin-main">
+                <div class="admin-topbar">
+                    <div class="admin-topbar-title">
+                        <button class="icon-action-btn admin-mobile-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open')">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <h2 id="cmsPanelTitle">نظرة عامة</h2>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <span class="admin-sync-pill" id="syncStatusPill">
+                            <i class="fa-solid fa-circle-check"></i> <span id="syncStatusText">متصل بـ Firebase</span>
+                        </span>
+                        <button class="btn-outline btn-sm" onclick="closeAdminModal(); if(window.toggleQuickEditMode) window.toggleQuickEditMode(true);">
+                            <i class="fa-solid fa-pen-to-square"></i> تعديل على الصفحة
+                        </button>
+                        <button class="icon-action-btn" onclick="closeAdminModal()" title="Close Dashboard">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+
+                    <!-- 1. OVERVIEW PANEL -->
+                    <div id="panel-overview" class="admin-panel active">
+                        <div class="kpi-grid" id="kpiGrid"></div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-bolt"></i> إجراءات سريعة</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <button class="btn-primary btn-sm" onclick="window.openProjectEditor()"><i class="fa-solid fa-plus"></i> مشروع جديد</button>
+                                <button class="btn-secondary btn-sm" onclick="window.openPackageEditor()"><i class="fa-solid fa-plus"></i> باقة جديدة</button>
+                                <button class="btn-outline btn-sm" onclick="window.openFeatureEditor()"><i class="fa-solid fa-plus"></i> ميزة جديدة</button>
+                                <button class="btn-outline btn-sm" onclick="window.openServiceEditor()"><i class="fa-solid fa-plus"></i> خدمة جديدة</button>
+                                <button class="btn-outline btn-sm" onclick="window.switchCmsPanel('panel-leads')"><i class="fa-solid fa-inbox"></i> عرض الطلبات</button>
+                                <button class="btn-outline btn-sm" onclick="window.exportSiteBackup()"><i class="fa-solid fa-download"></i> نسخ احتياطي JSON</button>
+                            </div>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-sliders"></i> تحكم سريع في حالة الموقع</h3>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;">
+                                    <label>رسالة التوفر أعلى الهيرو (عربي)</label>
+                                    <input type="text" id="cfgAvailAr" class="form-control" placeholder="متاح لمشروعين هذا الشهر · الرد خلال 24 ساعة">
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label>Availability (EN) <button type="button" class="translate-btn" onclick="window.autoTrans('cfgAvailAr','cfgAvailEn')">ترجمة</button></label>
+                                    <input type="text" id="cfgAvailEn" class="form-control" placeholder="Open for 2 projects this month">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;">
+                                    <label>نص شريط الإعلان العلوي (اختياري)</label>
+                                    <input type="text" id="cfgAnnounceText" class="form-control" placeholder="مثال: خصم 15% على أول مشروع هذا الشهر!">
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label>رابط الإعلان (اختياري)</label>
+                                    <input type="text" id="cfgAnnounceLink" class="form-control" placeholder="#pricing">
+                                </div>
+                            </div>
+                            <div class="switch-row">
+                                <div class="switch-info">
+                                    <strong>تفعيل شريط الإعلان العلوي</strong>
+                                    <span>يظهر في أعلى الموقع لكل الزوار</span>
+                                </div>
+                                <label class="toggle-switch"><input type="checkbox" id="cfgAnnounceEnabled"><span class="toggle-slider"></span></label>
+                            </div>
+                            <div class="switch-row">
+                                <div class="switch-info">
+                                    <strong>وضع التحديث (Maintenance Notice)</strong>
+                                    <span>يُظهر شريط تنبيه للزوار إن الموقع قيد التحديث مع بقائه قابلاً للتصفح</span>
+                                </div>
+                                <label class="toggle-switch"><input type="checkbox" id="cfgMaintenance"><span class="toggle-slider"></span></label>
+                            </div>
+                            <button class="btn-primary" onclick="window.saveSiteConfig()"><i class="fa-solid fa-floppy-disk"></i> حفظ إعدادات الحالة</button>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> آخر النشاطات (Audit Log)</h3>
+                            <div id="overviewLogList"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. LEADS / CLIENT BRIEFS PANEL -->
+                    <div id="panel-leads" class="admin-panel">
+                        <div class="cms-toolbar">
+                            <div class="cms-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="searchLeads" class="form-control" placeholder="ابحث في الطلبات..." oninput="window.renderCmsLeads()">
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button class="btn-outline btn-sm" onclick="window.refreshLeads()"><i class="fa-solid fa-arrows-rotate"></i> تحديث</button>
+                                <button class="btn-outline btn-sm" onclick="window.exportLeadsJson()"><i class="fa-solid fa-file-export"></i> تصدير JSON</button>
+                            </div>
+                        </div>
+                        <div id="cmsLeadsList" class="cms-list"></div>
+                    </div>
+
+                    <!-- 3. PROJECTS PANEL (Unified Original + Custom) -->
+                    <div id="panel-projects" class="admin-panel">
+                        <div class="cms-toolbar">
+                            <div class="cms-search">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="searchProjects" class="form-control" placeholder="ابحث في المشاريع..." oninput="window.renderCmsProjects()">
+                            </div>
+                            <button class="btn-primary" onclick="window.openProjectEditor()"><i class="fa-solid fa-plus"></i> إضافة مشروع جديد</button>
+                        </div>
+                        <div id="cmsProjectsList" class="cms-list"></div>
+                    </div>
+
+                    <!-- 4. PACKAGES PANEL (Unified Original + Custom) -->
+                    <div id="panel-packages" class="admin-panel">
+                        <div class="cms-toolbar">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">تحكم كامل في الباقات الأساسية والمضافة (الأسعار، الإتاحة، التمييز، والمميزات).</p>
+                            <button class="btn-primary" onclick="window.openPackageEditor()"><i class="fa-solid fa-plus"></i> إضافة باقة جديدة</button>
+                        </div>
+                        <div id="cmsPackagesList" class="cms-list"></div>
+                    </div>
+
+                    <!-- 5. FEATURES PANEL -->
+                    <div id="panel-features" class="admin-panel">
+                        <div class="cms-toolbar">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">إدارة قسم "ليه تختار فكرة؟" (الأساسية والمضافة).</p>
+                            <button class="btn-primary" onclick="window.openFeatureEditor()"><i class="fa-solid fa-plus"></i> إضافة ميزة جديدة</button>
+                        </div>
+                        <div id="cmsFeaturesList" class="cms-list"></div>
+                    </div>
+
+                    <!-- 6. SERVICES PANEL -->
+                    <div id="panel-services" class="admin-panel">
+                        <div class="cms-toolbar">
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">إدارة قسم الخدمات والترقيم والتفاصيل.</p>
+                            <button class="btn-primary" onclick="window.openServiceEditor()"><i class="fa-solid fa-plus"></i> إضافة خدمة جديدة</button>
+                        </div>
+                        <div id="cmsServicesList" class="cms-list"></div>
+                    </div>
+
+                    <!-- 7. TICKER PANEL -->
+                    <div id="panel-ticker" class="admin-panel">
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-plus-circle"></i> إضافة عبارة جديدة للشريط</h3>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;"><label>عربي</label><input type="text" id="newTickerAr" class="form-control" placeholder="تصميم مبتكر"></div>
+                                <div class="form-group" style="flex: 1;"><label>English <button type="button" class="translate-btn" onclick="window.autoTrans('newTickerAr','newTickerEn')">ترجمة</button></label><input type="text" id="newTickerEn" class="form-control" placeholder="Creative Design"></div>
+                            </div>
+                            <button class="btn-primary" onclick="window.addTickerItem()"><i class="fa-solid fa-plus"></i> إضافة للشريط</button>
+                        </div>
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-list"></i> العبارات الحالية</h3>
+                            <div id="tickerManageList" class="cms-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- 8. TESTIMONIALS & FAQ PANEL -->
+                    <div id="panel-social-proof" class="admin-panel">
+                        <div class="cms-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                                <h3 style="margin:0;"><i class="fa-solid fa-quote-right"></i> آراء العملاء</h3>
+                                <button class="btn-primary btn-sm" onclick="window.openTestimonialEditor()"><i class="fa-solid fa-plus"></i> إضافة رأي</button>
+                            </div>
+                            <div id="cmsTestimonialsList" class="cms-list"></div>
+                        </div>
+
+                        <div class="cms-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                                <h3 style="margin:0;"><i class="fa-solid fa-circle-question"></i> الأسئلة الشائعة (FAQ)</h3>
+                                <button class="btn-primary btn-sm" onclick="window.openFaqEditor()"><i class="fa-solid fa-plus"></i> إضافة سؤال</button>
+                            </div>
+                            <div id="cmsFaqsList" class="cms-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- 9. TEXTS, STATS & TEAM PANEL -->
+                    <div id="panel-texts" class="admin-panel">
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-font"></i> تعديل نصوص الموقع الثابتة</h3>
+                            <div class="form-group">
+                                <label>اختر النص المراد تعديله</label>
+                                <select id="textKeySelect" class="form-control" onchange="window.loadEditText()">
+                                    <option value="">-- اختر النص --</option>
+                                    <option value="hero-title">العنوان الرئيسي (الهيرو)</option>
+                                    <option value="hero-p2">النبذة المميزة تحت العنوان</option>
+                                    <option value="hero-p">الوصف الرئيسي للهيرو</option>
+                                    <option value="port-title">عنوان قسم المشاريع</option>
+                                    <option value="port-p">وصف قسم المشاريع</option>
+                                    <option value="feat-title">عنوان قسم ليه إحنا؟</option>
+                                    <option value="srv-title">عنوان قسم الخدمات</option>
+                                    <option value="price-title">عنوان قسم الباقات</option>
+                                    <option value="price-p1">ملاحظة الباقات الأولى</option>
+                                    <option value="price-p2">ملاحظة الباقات الثانية</option>
+                                    <option value="contact-h">عنوان قسم التواصل</option>
+                                    <option value="contact-p">وصف قسم التواصل</option>
+                                    <option value="form-p2">ملاحظة الطاقة الاستيعابية</option>
+                                    <option value="ft-p">نبذة الفوتر</option>
+                                    <option value="copy">حقوق النشر</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;"><label>النص (عربي)</label><textarea id="textArVal" class="form-control" style="height:90px;"></textarea></div>
+                                <div class="form-group" style="flex: 1;"><label>النص (English) <button type="button" class="translate-btn" onclick="window.autoTrans('textArVal','textEnVal')">ترجمة</button></label><textarea id="textEnVal" class="form-control" style="height:90px;"></textarea></div>
+                            </div>
+                            <button class="btn-primary" onclick="window.saveEditText()"><i class="fa-solid fa-floppy-disk"></i> حفظ النص</button>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-chart-simple"></i> أرقام الإحصائيات في الهيرو</h3>
+                            <div class="form-row">
+                                <div class="form-group" style="flex:1;"><label>الرقم 1 (مثال: 15+)</label><input type="text" id="statInput1" class="form-control"></div>
+                                <div class="form-group" style="flex:1;"><label>الرقم 2 (مثال: 24h)</label><input type="text" id="statInput2" class="form-control"></div>
+                                <div class="form-group" style="flex:1;"><label>الرقم 3 (مثال: 100%)</label><input type="text" id="statInput3" class="form-control"></div>
+                            </div>
+                            <button class="btn-primary btn-sm" onclick="window.saveHeroStats()"><i class="fa-solid fa-floppy-disk"></i> تحديث الأرقام</button>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-users"></i> فريق العمل والواتساب الرئيسي</h3>
+                            <div class="form-group">
+                                <label>رقم الواتساب الرئيسي للطلبات (بدون +)</label>
+                                <input type="text" id="cfgMainWhatsapp" class="form-control" placeholder="201022792130">
+                            </div>
+                            <div id="cmsTeamList" class="cms-list" style="margin-bottom: 12px;"></div>
+                            <button class="btn-outline btn-sm" onclick="window.openTeamMemberEditor()"><i class="fa-solid fa-user-plus"></i> إضافة عضو فريق</button>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-share-nodes"></i> روابط السوشيال ميديا</h3>
+                            <div class="form-row">
+                                <div class="form-group" style="flex:1;"><label>Facebook URL</label><input type="url" id="socFb" class="form-control"></div>
+                                <div class="form-group" style="flex:1;"><label>Instagram URL</label><input type="url" id="socIg" class="form-control"></div>
+                            </div>
+                            <div class="form-group"><label>WhatsApp Link</label><input type="url" id="socWa" class="form-control"></div>
+                            <button class="btn-primary btn-sm" onclick="window.saveSocialLinks()"><i class="fa-solid fa-floppy-disk"></i> حفظ الروابط</button>
+                        </div>
+                    </div>
+
+                    <!-- 10. APPEARANCE & THEME PANEL -->
+                    <div id="panel-appearance" class="admin-panel">
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-palette"></i> اختيار باليت الألوان (Theme Presets)</h3>
+                            <div class="theme-swatches" id="themeSwatches">
+                                <div class="swatch-card active" data-preset="violet" onclick="window.selectThemePreset('violet')">
+                                    <div class="swatch-dots">
+                                        <span style="background:#a855f7;"></span>
+                                        <span style="background:#c4b5fd;"></span>
+                                        <span style="background:#22d3ee;"></span>
+                                    </div>
+                                    <strong>Obsidian Violet</strong>
+                                    <p style="font-size:0.75rem; color:var(--text-muted);">الأساسي (مطابق للوجو)</p>
+                                </div>
+                                <div class="swatch-card" data-preset="cyan" onclick="window.selectThemePreset('cyan')">
+                                    <div class="swatch-dots">
+                                        <span style="background:#06b6d4;"></span>
+                                        <span style="background:#67e8f9;"></span>
+                                        <span style="background:#a855f7;"></span>
+                                    </div>
+                                    <strong>Cyber Cyan</strong>
+                                    <p style="font-size:0.75rem; color:var(--text-muted);">تقني وحديث</p>
+                                </div>
+                                <div class="swatch-card" data-preset="emerald" onclick="window.selectThemePreset('emerald')">
+                                    <div class="swatch-dots">
+                                        <span style="background:#10b981;"></span>
+                                        <span style="background:#6ee7b7;"></span>
+                                        <span style="background:#38bdf8;"></span>
+                                    </div>
+                                    <strong>Emerald Studio</strong>
+                                    <p style="font-size:0.75rem; color:var(--text-muted);">هادي وراقي</p>
+                                </div>
+                                <div class="swatch-card" data-preset="rose" onclick="window.selectThemePreset('rose')">
+                                    <div class="swatch-dots">
+                                        <span style="background:#f43f5e;"></span>
+                                        <span style="background:#fda4af;"></span>
+                                        <span style="background:#c084fc;"></span>
+                                    </div>
+                                    <strong>Sunset Rose</strong>
+                                    <p style="font-size:0.75rem; color:var(--text-muted);">جريء ومميز</p>
+                                </div>
+                                <div class="swatch-card" data-preset="gold" onclick="window.selectThemePreset('gold')">
+                                    <div class="swatch-dots">
+                                        <span style="background:#f59e0b;"></span>
+                                        <span style="background:#fcd34d;"></span>
+                                        <span style="background:#a855f7;"></span>
+                                    </div>
+                                    <strong>Royal Gold</strong>
+                                    <p style="font-size:0.75rem; color:var(--text-muted);">فخم وبريميوم</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-eye"></i> إظهار وإخفاء أقسام الموقع</h3>
+                            <div id="sectionVisibilityToggles">
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>الشريط المتحرك (Ticker)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-ticker" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>قسم طريقة الشغل (Process)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-process" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>قسم آراء العملاء (Testimonials)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-testimonials" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>قسم الأسئلة الشائعة (FAQ)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-faq" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>زر الواتساب العائم</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-floatwa" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>تأثيرات الإضاءة الخلفية (Aurora & Grid)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-aurora" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div class="switch-row">
+                                    <div class="switch-info"><strong>إضاءة الماوس التفاعلية (Cursor Spotlight)</strong></div>
+                                    <label class="toggle-switch"><input type="checkbox" id="vis-spotlight" checked><span class="toggle-slider"></span></label>
+                                </div>
+                            </div>
+                            <button class="btn-primary" style="margin-top: 8px;" onclick="window.saveAppearanceSettings()"><i class="fa-solid fa-floppy-disk"></i> حفظ إعدادات المظهر</button>
+                        </div>
+                    </div>
+
+                    <!-- 11. SYSTEM, BACKUP & SECURITY PANEL -->
+                    <div id="panel-system" class="admin-panel">
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-database"></i> النسخ الاحتياطي والاستعادة (Backup & Restore)</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;">
+                                تقدر تحمل نسخة احتياطية كاملة لكل محتوى الموقع وإعداداته بصيغة JSON، أو تستعيدها في أي وقت بضغطة واحدة.
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <button class="btn-primary" onclick="window.exportSiteBackup()"><i class="fa-solid fa-download"></i> تحميل نسخة احتياطية (JSON)</button>
+                                <label class="btn-secondary" style="cursor: pointer;">
+                                    <i class="fa-solid fa-upload"></i> استيراد نسخة (JSON)
+                                    <input type="file" accept=".json" style="display:none;" onchange="window.importSiteBackup(event)">
+                                </label>
+                                <button class="btn-danger" onclick="window.resetAllDefaults()"><i class="fa-solid fa-rotate-left"></i> استعادة الإعدادات الافتراضية</button>
+                            </div>
+                        </div>
+
+                        <div class="cms-card">
+                            <h3><i class="fa-solid fa-shield-halved"></i> صلاحيات الأدمن وحالة الجلسة</h3>
+                            <div class="switch-row">
+                                <div class="switch-info">
+                                    <strong>وضع التعديل المباشر على الصفحة (Quick Edit)</strong>
+                                    <span>يظهر أزرار تعديل سريعة على كل كارت في الموقع لتعديله فوراً</span>
+                                </div>
+                                <label class="toggle-switch"><input type="checkbox" id="sysQuickEdit" onchange="window.toggleQuickEditMode(this.checked)"><span class="toggle-slider"></span></label>
+                            </div>
+                            <div style="margin-top: 12px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); font-size: 0.86rem; color: var(--text-secondary); line-height: 1.9;">
+                                <div>• <strong>طريقة الدخول السرية:</strong> 6 ضغطات متتالية على النقطة (.) في آخر جملة حقوق النشر بالفوتر.</div>
+                                <div>• <strong>قاعدة البيانات:</strong> Firebase Firestore (<code>admin-fikra</code> / <code>settings/site_content</code>).</div>
+                                <div>• <strong>الحماية:</strong> صلاحية التعديل والحفظ مقيدة بحسابات الأدمن المسجلة في Firebase Auth فقط.</div>
+                            </div>
+                        </div>
+
+                        <div class="cms-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <h3 style="margin:0;"><i class="fa-solid fa-clock-rotate-left"></i> سجل التعديلات الكامل</h3>
+                                <button class="btn-outline btn-sm" onclick="window.clearActivityLog()">مسح السجل</button>
+                            </div>
+                            <div id="fullLogList"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Nested Editor Modal (for Projects, Packages, Features, Services, Testimonials, FAQ, Team) -->
+    <div id="cmsEditorModal" class="sub-modal" onclick="if(event.target===this) window.closeCmsEditor()">
+        <div class="sub-modal-box">
+            <div class="sub-modal-head">
+                <h3 id="cmsEditorTitle">تحرير</h3>
+                <button class="icon-action-btn" onclick="window.closeCmsEditor()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cmsEditorBody"></div>
+        </div>
+    </div>
+
+    <!-- Visual Icon Picker Modal -->
+    <div id="iconPickerModal" class="sub-modal" onclick="if(event.target===this) document.getElementById('iconPickerModal').classList.remove('open')">
+        <div class="sub-modal-box" style="max-width: 500px;">
+            <div class="sub-modal-head">
+                <h3>اختر أيقونة</h3>
+                <button class="icon-action-btn" onclick="document.getElementById('iconPickerModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="iconPickerGrid" class="icon-picker-grid"></div>
+        </div>
+    </div>
+
+    <!-- Custom In-App Confirm Dialog -->
+    <div id="confirmDialog" class="sub-modal">
+        <div class="sub-modal-box" style="max-width: 420px; text-align: center;">
+            <div style="width: 54px; height: 54px; border-radius: 16px; background: rgba(248,113,113,0.16); color: #fca5a5; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.4rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirmTitle" style="margin-bottom: 10px;">تأكيد الإجراء</h3>
+            <p id="confirmMessage" style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px;"></p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button class="btn-outline" style="flex:1;" id="confirmCancelBtn">إلغاء</button>
+                <button class="btn-danger" style="flex:1; justify-content:center;" id="confirmOkBtn">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Stack -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+    <script type="module" src="scripts.js"></script>
 </body>
 </html>
